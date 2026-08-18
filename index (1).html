@@ -1,0 +1,868 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>VA With Aly — General Virtual Assistant & Social Media Manager</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,400;0,9..144,500;0,9..144,600;0,9..144,700;1,9..144,500&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=IBM+Plex+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --ink:#4A3F68;
+    --ink-soft:#8078A0;
+    --paper:#F8F3FB;
+    --paper-raised:#FFFFFF;
+    --coral:#F6AFC0;
+    --coral-deep:#D6577F;
+    --sage:#6FAE8D;
+    --sage-soft:#E1F3EA;
+    --mustard:#F6D785;
+    --line:#E9E1F4;
+    --shadow: 0 1px 0 rgba(74,63,104,0.06);
+    --radius-sm: 10px;
+    --radius-md: 16px;
+    --radius-lg: 26px;
+    --maxw: 1180px;
+  }
+
+  *{box-sizing:border-box;}
+  html{scroll-behavior:smooth;}
+  @media (prefers-reduced-motion: reduce){
+    html{scroll-behavior:auto;}
+    *{animation-duration:0.01ms !important; animation-iteration-count:1 !important; transition-duration:0.01ms !important;}
+  }
+
+  body{
+    margin:0;
+    background:var(--paper);
+    color:var(--ink);
+    font-family:'Plus Jakarta Sans', sans-serif;
+    -webkit-font-smoothing:antialiased;
+    line-height:1.55;
+  }
+
+  h1,h2,h3,h4{
+    font-family:'Fraunces', serif;
+    margin:0;
+    color:var(--ink);
+    letter-spacing:-0.01em;
+  }
+
+  a{color:inherit;text-decoration:none;}
+  img{max-width:100%;display:block;}
+
+  .eyebrow{
+    font-family:'IBM Plex Mono', monospace;
+    font-size:0.72rem;
+    letter-spacing:0.14em;
+    text-transform:uppercase;
+    color:var(--coral-deep);
+    font-weight:600;
+  }
+
+  .wrap{max-width:var(--maxw); margin:0 auto; padding:0 28px;}
+  section{padding:96px 0;}
+  @media (max-width:720px){ section{padding:64px 0;} }
+
+  /* ---------- NAV ---------- */
+  header.site-nav{
+    position:sticky; top:0; z-index:50;
+    background:rgba(246,243,249,0.88);
+    backdrop-filter: blur(10px);
+    border-bottom:1px solid var(--line);
+  }
+  .nav-inner{
+    max-width:var(--maxw); margin:0 auto; padding:16px 28px;
+    display:flex; align-items:center; justify-content:space-between; gap:20px;
+  }
+  .brand{
+    display:flex; align-items:center; gap:10px;
+    font-family:'Fraunces', serif; font-weight:600; font-size:1.15rem;
+  }
+  .brand-mark{
+    width:34px; height:34px; border-radius:9px;
+    background:var(--ink);
+    display:flex; align-items:center; justify-content:center;
+    color:var(--paper); font-family:'IBM Plex Mono',monospace; font-size:0.85rem; font-weight:600;
+    flex-shrink:0;
+  }
+  nav.links{display:flex; gap:28px; align-items:center;}
+  nav.links a{
+    font-size:0.92rem; font-weight:600; color:var(--ink-soft);
+    padding:6px 2px; border-bottom:2px solid transparent;
+    transition:border-color 0.15s ease, color 0.15s ease;
+  }
+  nav.links a:hover{color:var(--ink); border-color:var(--coral);}
+  .nav-cta{
+    background:var(--ink); color:var(--paper) !important;
+    padding:10px 18px; border-radius:999px; font-size:0.88rem !important;
+    border:none !important;
+  }
+  .nav-cta:hover{background:var(--coral-deep); border-color:transparent !important;}
+  .nav-toggle{display:none; background:none; border:none; cursor:pointer; padding:6px;}
+  .nav-toggle span{display:block; width:22px; height:2px; background:var(--ink); margin:5px 0;}
+
+  @media (max-width:860px){
+    nav.links{
+      position:absolute; top:100%; left:0; right:0;
+      background:var(--paper-raised); flex-direction:column; align-items:flex-start;
+      padding:18px 28px 26px; gap:16px; border-bottom:1px solid var(--line);
+      display:none;
+    }
+    nav.links.open{display:flex;}
+    .nav-toggle{display:block;}
+  }
+
+  /* ---------- HERO ---------- */
+  .hero{padding:72px 0 40px;}
+  .hero-grid{
+    display:grid; grid-template-columns:1.15fr 0.85fr; gap:56px; align-items:center;
+  }
+  @media (max-width:940px){ .hero-grid{grid-template-columns:1fr;} }
+
+  .hero-name{
+    font-size:1.02rem; font-family:'IBM Plex Mono',monospace; color:var(--ink-soft);
+    letter-spacing:0.02em;
+  }
+  .hero-id{display:flex; align-items:center; gap:10px; margin-bottom:14px;}
+  .hero-avatar{
+    width:34px; height:34px; border-radius:50%; object-fit:cover; object-position:top center;
+    border:2px solid var(--paper-raised); box-shadow:0 0 0 1.5px var(--coral);
+  }
+  .hero-title-pill{
+    display:inline-flex; align-items:center; gap:8px;
+    background:var(--sage-soft); color:var(--sage);
+    font-family:'IBM Plex Mono',monospace; font-size:0.74rem; font-weight:600;
+    letter-spacing:0.06em; text-transform:uppercase;
+    padding:7px 14px; border-radius:999px; margin-bottom:22px;
+  }
+  .hero-title-pill::before{content:"●"; font-size:0.6rem; color:var(--sage);}
+
+  h1.hero-headline{
+    font-size:clamp(2.2rem, 4.4vw, 3.4rem);
+    font-weight:600; line-height:1.08; margin-bottom:22px;
+  }
+  h1.hero-headline em{font-style:italic; color:var(--coral-deep);}
+
+  .hero-sub{
+    font-size:1.08rem; color:var(--ink-soft); max-width:520px; margin-bottom:30px;
+  }
+
+  .tag-row{display:flex; flex-wrap:wrap; gap:10px; margin-bottom:36px;}
+  .skill-tag{
+    font-family:'IBM Plex Mono',monospace; font-size:0.76rem; font-weight:500;
+    background:var(--paper-raised); border:1px solid var(--line);
+    padding:8px 14px; border-radius:999px; color:var(--ink-soft);
+  }
+  .skill-tag.accent{background:var(--ink); color:var(--paper); border-color:var(--ink);}
+
+  .hero-actions{display:flex; gap:14px; flex-wrap:wrap;}
+  .btn-primary{
+    background:var(--coral); color:var(--ink); padding:14px 26px; border-radius:999px;
+    font-weight:700; font-size:0.95rem; display:inline-flex; align-items:center; gap:8px;
+    transition:background 0.15s ease, transform 0.15s ease;
+    border:1px solid var(--coral);
+  }
+  .btn-primary:hover{background:var(--coral-deep); color:#fff; transform:translateY(-1px); border-color:var(--coral-deep);}
+  .btn-secondary{
+    background:transparent; color:var(--ink); padding:14px 26px; border-radius:999px;
+    font-weight:700; font-size:0.95rem; border:1.5px solid var(--ink);
+    transition:background 0.15s ease, color 0.15s ease;
+  }
+  .btn-secondary:hover{background:var(--ink); color:var(--paper);}
+
+  .fact-row{display:flex; gap:28px; flex-wrap:wrap; margin-top:34px; padding-top:24px; border-top:1px solid var(--line);}
+  .fact{font-size:0.86rem; font-weight:600; color:var(--ink);}
+  .fact-label{display:block; font-family:'IBM Plex Mono',monospace; font-size:0.66rem; font-weight:500; text-transform:uppercase; letter-spacing:0.06em; color:var(--ink-soft); margin-bottom:3px;}
+
+  /* --- Signature: weekly planner strip --- */
+  .planner{
+    background:var(--paper-raised); border:1px solid var(--line); border-radius:var(--radius-lg);
+    padding:22px; box-shadow: 0 24px 48px -28px rgba(36,31,58,0.28);
+    position:relative;
+  }
+  .planner-head{
+    display:flex; justify-content:space-between; align-items:center; margin-bottom:16px;
+    padding-bottom:14px; border-bottom:1px dashed var(--line);
+  }
+  .planner-head .eyebrow{margin:0;}
+  .planner-head .month{font-family:'Fraunces',serif; font-size:1.05rem; font-weight:600;}
+  .planner-grid{display:grid; grid-template-columns:repeat(7,1fr); gap:6px;}
+  .planner-day{
+    aspect-ratio:1; border-radius:8px; background:#F3F0F8;
+    display:flex; flex-direction:column; align-items:center; justify-content:flex-start;
+    font-family:'IBM Plex Mono',monospace; font-size:0.68rem; color:var(--ink-soft);
+    padding:6px 2px; gap:4px; position:relative;
+  }
+  .planner-day.today{background:var(--ink); color:var(--paper);}
+  .dot-row{display:flex; gap:3px; flex-wrap:wrap; justify-content:center;}
+  .dot{width:6px; height:6px; border-radius:50%;}
+  .dot.c{background:var(--coral);}
+  .dot.s{background:var(--sage);}
+  .dot.m{background:var(--mustard);}
+  .planner-day.today .dot{background:var(--paper);}
+
+  .planner-note{
+    margin-top:18px; background:var(--mustard); color:var(--ink);
+    border-radius:12px; padding:14px 16px; font-size:0.82rem; font-weight:600;
+    transform:rotate(-1.4deg);
+    box-shadow: 0 10px 20px -12px rgba(36,31,58,0.35);
+  }
+  .planner-note span{display:block; font-family:'IBM Plex Mono',monospace; font-weight:500; font-size:0.7rem; margin-top:4px; opacity:0.75;}
+
+  /* ---------- SECTION HEADERS ---------- */
+  .section-head{max-width:640px; margin-bottom:52px;}
+  .section-head .eyebrow{margin-bottom:12px; display:block;}
+  .section-head h2{font-size:clamp(1.7rem,3vw,2.3rem); font-weight:600; margin-bottom:14px;}
+  .section-head p{color:var(--ink-soft); font-size:1.02rem;}
+
+  /* ---------- ABOUT ---------- */
+  .about-grid{display:grid; grid-template-columns:0.8fr 1.2fr; gap:56px; align-items:start;}
+  @media (max-width:860px){ .about-grid{grid-template-columns:1fr;} }
+  .about-photo{
+    background:linear-gradient(160deg, var(--sage-soft) 0%, var(--paper-raised) 55%, #FCE8EF 100%);
+    border-radius:var(--radius-lg); aspect-ratio:4/5;
+    display:flex; align-items:flex-end; justify-content:center;
+    border:1px solid var(--line); overflow:hidden; position:relative;
+  }
+  .about-photo img{width:100%; height:100%; object-fit:cover; object-position:top center;}
+  .about-copy p{font-size:1.03rem; color:var(--ink-soft); margin-bottom:18px;}
+  .about-copy p.highlight{
+    color:var(--ink); background:var(--sage-soft); padding:16px 18px; border-radius:12px;
+    font-weight:600; border-left:3px solid var(--sage);
+  }
+  .about-label{
+    font-family:'IBM Plex Mono',monospace; font-size:0.72rem; font-weight:600; text-transform:uppercase;
+    letter-spacing:0.06em; color:var(--coral-deep); margin:0 0 6px;
+  }
+  .about-copy p + .about-label{margin-top:22px;}
+
+  .quick-facts{
+    background:var(--ink); color:var(--paper); border-radius:var(--radius-md); padding:22px 24px; margin-top:20px;
+  }
+  .quick-facts .eyebrow{display:block; margin-bottom:14px;}
+  .qf-row{display:flex; justify-content:space-between; gap:14px; padding:10px 0; border-top:1px solid rgba(246,243,249,0.14); font-size:0.86rem;}
+  .qf-row:first-of-type{border-top:none;}
+  .qf-row span{color:rgba(246,243,249,0.65);}
+  .qf-row strong{color:var(--mustard); font-weight:600; text-align:right;}
+
+  /* ---------- SERVICES ---------- */
+  .services-grid{
+    display:grid; grid-template-columns:repeat(3,1fr); gap:20px;
+  }
+  @media (max-width:940px){ .services-grid{grid-template-columns:repeat(2,1fr);} }
+  @media (max-width:640px){ .services-grid{grid-template-columns:1fr;} }
+
+  .service-card{
+    background:var(--paper-raised); border:1px solid var(--line); border-radius:var(--radius-md);
+    padding:28px; position:relative; transition:transform 0.15s ease, box-shadow 0.15s ease;
+  }
+  .service-card:hover{transform:translateY(-3px); box-shadow:0 18px 30px -20px rgba(36,31,58,0.35);}
+  .service-card.featured{
+    grid-column:span 2; background:var(--ink); color:var(--paper); border-color:var(--ink);
+  }
+  @media (max-width:640px){ .service-card.featured{grid-column:span 1;} }
+  .service-card.featured h3, .service-card.featured p{color:var(--paper);}
+  .service-tab{
+    font-family:'IBM Plex Mono',monospace; font-size:0.72rem; color:var(--coral-deep);
+    background:var(--sage-soft); display:inline-block; padding:4px 10px; border-radius:6px;
+    margin-bottom:16px; font-weight:600;
+  }
+  .service-card.featured .service-tab{background:rgba(246,175,192,0.22); color:#F9C3D0;}
+  .service-card h3{font-size:1.18rem; font-weight:600; margin-bottom:10px;}
+  .service-card p{color:var(--ink-soft); font-size:0.95rem; margin-bottom:16px;}
+  .service-skills{list-style:none; margin:0; padding:0; display:flex; flex-wrap:wrap; gap:8px;}
+  .service-skills li{
+    font-size:0.76rem; font-family:'IBM Plex Mono',monospace; color:var(--ink-soft);
+    background:var(--paper); border:1px solid var(--line); padding:5px 10px; border-radius:999px;
+  }
+  .service-card.featured .service-skills li{background:rgba(255,255,255,0.08); color:var(--paper); border-color:rgba(255,255,255,0.2);}
+
+  /* ---------- PROCESS ---------- */
+  .process-grid{display:grid; grid-template-columns:repeat(4,1fr); gap:2px; background:var(--line); border:1px solid var(--line); border-radius:var(--radius-md); overflow:hidden;}
+  @media (max-width:860px){ .process-grid{grid-template-columns:repeat(2,1fr);} }
+  @media (max-width:520px){ .process-grid{grid-template-columns:1fr;} }
+  .process-card{background:var(--paper-raised); padding:28px 22px;}
+  .process-num{font-family:'Fraunces',serif; font-style:italic; font-size:1.5rem; color:var(--coral-deep);}
+  .process-card h4{font-size:1.05rem; font-weight:600; margin:10px 0 10px;}
+  .process-card p{font-size:0.87rem; color:var(--ink-soft); margin:0;}
+
+  /* ---------- CASE STUDY ---------- */
+  .case-study{background:var(--ink); border-radius:var(--radius-lg); padding:56px;}
+  @media (max-width:640px){ .case-study{padding:32px 24px;} }
+  .case-copy{max-width:760px;}
+  .case-meta{display:flex; gap:40px; flex-wrap:wrap; margin-bottom:28px; padding-bottom:24px; border-bottom:1px solid rgba(246,243,249,0.16);}
+  .case-meta div{font-size:0.92rem; color:var(--paper); font-weight:600;}
+  .case-meta span{display:block; font-family:'IBM Plex Mono',monospace; font-size:0.68rem; text-transform:uppercase; letter-spacing:0.06em; color:rgba(246,243,249,0.55); font-weight:500; margin-bottom:4px;}
+  .case-block-label{
+    font-family:'IBM Plex Mono',monospace; font-size:0.72rem; font-weight:600; text-transform:uppercase;
+    letter-spacing:0.06em; color:var(--mustard); margin:22px 0 8px;
+  }
+  .case-copy > p{color:rgba(246,243,249,0.8); font-size:0.96rem; margin:0;}
+  .case-list{margin:0; padding-left:20px; color:rgba(246,243,249,0.8); font-size:0.96rem;}
+  .case-list li{margin-bottom:6px;}
+
+  /* ---------- SOCIAL SKILLS ---------- */
+  .social-section{background:var(--ink); color:var(--paper); border-radius:var(--radius-lg); margin:0 28px; padding:72px 44px;}
+  @media (max-width:640px){ .social-section{margin:0 12px; padding:52px 22px;} }
+  .social-section .section-head p{color:rgba(246,243,249,0.72);}
+  .social-section .eyebrow{color:var(--mustard);}
+  .social-section h2{color:var(--paper);}
+
+  .skills-grid{display:grid; grid-template-columns:repeat(3,1fr); gap:2px; background:rgba(246,243,249,0.14); border-radius:var(--radius-md); overflow:hidden;}
+  @media (max-width:780px){ .skills-grid{grid-template-columns:repeat(2,1fr);} }
+  @media (max-width:520px){ .skills-grid{grid-template-columns:1fr;} }
+  .skill-block{background:var(--ink); padding:26px 24px;}
+  .skill-block .num{font-family:'IBM Plex Mono',monospace; font-size:0.72rem; color:var(--coral);}
+  .skill-block h4{font-size:1.05rem; font-weight:600; margin:10px 0 8px; color:var(--paper);}
+  .skill-block p{font-size:0.88rem; color:rgba(246,243,249,0.68); margin:0;}
+
+  .social-note{
+    margin-top:28px; font-family:'IBM Plex Mono',monospace; font-size:0.84rem;
+    color:var(--mustard); border-left:2px solid var(--mustard); padding-left:14px;
+  }
+
+  /* ---------- PORTFOLIO ---------- */
+  .filter-row{display:flex; gap:10px; flex-wrap:wrap; margin-bottom:36px;}
+  .filter-btn{
+    font-family:'IBM Plex Mono',monospace; font-size:0.78rem; font-weight:600;
+    padding:9px 16px; border-radius:999px; border:1px solid var(--line); background:var(--paper-raised);
+    cursor:pointer; color:var(--ink-soft); transition:all 0.15s ease;
+  }
+  .filter-btn:hover{border-color:var(--ink);}
+  .filter-btn.active{background:var(--ink); color:var(--paper); border-color:var(--ink);}
+
+  .portfolio-grid{display:grid; grid-template-columns:repeat(3,1fr); gap:20px;}
+  @media (max-width:860px){ .portfolio-grid{grid-template-columns:repeat(2,1fr);} }
+  @media (max-width:560px){ .portfolio-grid{grid-template-columns:1fr;} }
+
+  .port-card{
+    border:1px solid var(--line); border-radius:var(--radius-md); background:var(--paper-raised);
+    overflow:hidden; transition:opacity 0.2s ease, transform 0.2s ease;
+  }
+  .port-card.hidden{display:none;}
+  .port-visual{
+    aspect-ratio:4/3; background:repeating-linear-gradient(135deg, #EFEAF7, #EFEAF7 10px, #F6F3F9 10px, #F6F3F9 20px);
+    border-bottom:1px dashed var(--line);
+    display:flex; align-items:center; justify-content:center; text-align:center; padding:16px;
+    font-family:'IBM Plex Mono',monospace; font-size:0.72rem; color:var(--ink-soft);
+  }
+  .port-body{padding:18px 20px;}
+  .port-tags{display:flex; align-items:center; gap:8px; flex-wrap:wrap;}
+  .port-cat{font-family:'IBM Plex Mono',monospace; font-size:0.68rem; color:var(--coral-deep); text-transform:uppercase; letter-spacing:0.05em; font-weight:600;}
+  .port-badge{font-family:'IBM Plex Mono',monospace; font-size:0.64rem; font-weight:700; padding:3px 9px; border-radius:999px; text-transform:uppercase; letter-spacing:0.03em;}
+  .port-badge.real{background:var(--sage-soft); color:var(--sage);}
+  .port-badge.practice{background:#FDEBD8; color:var(--coral-deep);}
+  .port-body h4{font-size:1.02rem; font-weight:600; margin:8px 0 6px;}
+  .port-body p{font-size:0.85rem; color:var(--ink-soft); margin:0 0 10px;}
+  .port-tool{font-family:'IBM Plex Mono',monospace; font-size:0.72rem; color:var(--ink-soft);}
+  .port-card.soon{opacity:0.7;}
+  .port-card.soon .port-visual{
+    background:var(--paper); font-size:1.8rem; color:var(--line); border-style:dashed;
+  }
+
+  /* ---------- TOOLS ---------- */
+  .tools-grid{display:grid; grid-template-columns:repeat(3,1fr); gap:1px; background:var(--line); border:1px solid var(--line); border-radius:var(--radius-md); overflow:hidden;}
+  @media (max-width:780px){ .tools-grid{grid-template-columns:repeat(2,1fr);} }
+  @media (max-width:480px){ .tools-grid{grid-template-columns:1fr;} }
+  .tool-cell{background:var(--paper-raised); padding:22px 20px; display:flex; gap:14px; align-items:flex-start;}
+  .tool-mark{
+    width:38px; height:38px; border-radius:9px; background:var(--paper); border:1px solid var(--line);
+    display:flex; align-items:center; justify-content:center; flex-shrink:0;
+    font-family:'IBM Plex Mono',monospace; font-weight:700; font-size:0.78rem; color:var(--coral-deep);
+  }
+  .tool-cell h5{margin:0 0 4px; font-family:'Plus Jakarta Sans',sans-serif; font-weight:700; font-size:0.95rem;}
+  .tool-cell p{margin:0; font-size:0.82rem; color:var(--ink-soft);}
+
+  /* ---------- WHY WORK WITH ME ---------- */
+  .why-grid{display:grid; grid-template-columns:repeat(4,1fr); gap:20px;}
+  @media (max-width:860px){ .why-grid{grid-template-columns:repeat(2,1fr);} }
+  @media (max-width:520px){ .why-grid{grid-template-columns:1fr;} }
+  .why-card{padding:26px 4px; border-top:2px solid var(--ink);}
+  .why-card h4{font-size:1.05rem; font-weight:600; margin-bottom:10px;}
+  .why-card p{font-size:0.9rem; color:var(--ink-soft); margin:0;}
+
+  /* ---------- BRAND / CTA FOOTER ---------- */
+  .brand-section{text-align:center; padding-top:60px;}
+  .brand-word{font-family:'Fraunces',serif; font-size:clamp(2.4rem,7vw,4.6rem); font-weight:600; letter-spacing:-0.02em;}
+  .brand-word em{font-style:italic; color:var(--coral-deep);}
+  .brand-tagline{font-family:'IBM Plex Mono',monospace; font-size:0.9rem; color:var(--ink-soft); margin-top:14px;}
+  .brand-pills{display:flex; justify-content:center; gap:16px; margin:36px 0; flex-wrap:wrap;}
+  .brand-pill{
+    background:var(--paper-raised); border:1px solid var(--line); border-radius:14px;
+    padding:18px 26px; font-weight:700; font-size:0.95rem; display:flex; align-items:center; gap:10px;
+  }
+  .brand-pill .dot{width:8px; height:8px; border-radius:50%;}
+  .brand-plus{font-family:'Fraunces',serif; font-style:italic; font-size:1.3rem; color:var(--ink-soft);}
+
+  .contact-methods{
+    display:flex; justify-content:center; gap:36px; flex-wrap:wrap; margin-top:48px;
+    padding-top:32px; border-top:1px solid var(--line);
+  }
+  .contact-methods a{font-size:0.92rem; font-weight:600; color:var(--ink);}
+  .contact-methods a:hover{color:var(--coral-deep);}
+  .contact-methods .fact-label{color:var(--ink-soft);}
+  .contact-hours{
+    font-family:'IBM Plex Mono',monospace; font-size:0.78rem; color:var(--ink-soft); margin-top:22px;
+  }
+
+  footer{background:var(--ink); color:var(--paper); padding:56px 0 30px; margin-top:40px;}
+  .footer-inner{display:flex; justify-content:space-between; align-items:flex-start; gap:30px; flex-wrap:wrap;}
+  .footer-inner .brand{color:var(--paper);}
+  .footer-links{display:flex; gap:24px; flex-wrap:wrap;}
+  .footer-links a{font-size:0.88rem; color:rgba(246,243,249,0.75);}
+  .footer-links a:hover{color:var(--coral);}
+  .footer-bottom{
+    max-width:var(--maxw); margin:40px auto 0; padding:20px 28px 0; border-top:1px solid rgba(246,243,249,0.14);
+    font-size:0.78rem; color:rgba(246,243,249,0.5); display:flex; justify-content:space-between; flex-wrap:wrap; gap:10px;
+  }
+</style>
+</head>
+<body>
+
+<header class="site-nav">
+  <div class="nav-inner">
+    <a href="#top" class="brand"><span class="brand-mark">A</span>VA With Aly</a>
+    <button class="nav-toggle" id="navToggle" aria-label="Toggle menu"><span></span><span></span><span></span></button>
+    <nav class="links" id="navLinks">
+      <a href="#about">About</a>
+      <a href="#services">Services</a>
+      <a href="#process">Process</a>
+      <a href="#portfolio">Portfolio</a>
+      <a href="#tools">Tools</a>
+      <a href="#contact" class="nav-cta">Let's Connect</a>
+    </nav>
+  </div>
+</header>
+
+<main id="top">
+
+  <!-- HERO -->
+  <section class="hero">
+    <div class="wrap">
+      <div class="hero-grid">
+        <div>
+          <div class="hero-id">
+            <img class="hero-avatar" src="assets/aly-photo.png" alt="Michaella Alyssa Cara">
+            <div class="hero-name">Michaella Alyssa Cara</div>
+          </div>
+          <div class="hero-title-pill">General Virtual Assistant &amp; Social Media Manager</div>
+          <h1 class="hero-headline">Organized support and <em>social media assistance</em> for growing businesses.</h1>
+          <p class="hero-sub">I help busy business owners stay organized, maintain their online presence, and keep day-to-day tasks moving through reliable administrative and social media support.</p>
+          <div class="tag-row">
+            <span class="skill-tag accent">Administrative Support</span>
+            <span class="skill-tag">Social Media Management</span>
+            <span class="skill-tag">Content Creation</span>
+            <span class="skill-tag">Organization</span>
+            <span class="skill-tag">Research &amp; AI-Assisted Productivity</span>
+          </div>
+          <div class="hero-actions">
+            <a href="#contact" class="btn-primary">Let's work together →</a>
+            <a href="#portfolio" class="btn-secondary">See my work</a>
+          </div>
+          <div class="fact-row">
+            <div class="fact"><span class="fact-label">Based in</span>Santa Rosa, Laguna, PH</div>
+            <div class="fact"><span class="fact-label">Time zone</span>PHT (UTC+8)</div>
+            <div class="fact"><span class="fact-label">Available</span>20–40 hrs/week</div>
+          </div>
+        </div>
+
+        <div class="planner" aria-hidden="false">
+          <div class="planner-head">
+            <span class="eyebrow">This week</span>
+            <span class="month">Content &amp; Tasks</span>
+          </div>
+          <div class="planner-grid">
+            <div class="planner-day"><span>M</span><div class="dot-row"><span class="dot c"></span></div></div>
+            <div class="planner-day"><span>T</span><div class="dot-row"><span class="dot s"></span><span class="dot m"></span></div></div>
+            <div class="planner-day today"><span>W</span><div class="dot-row"><span class="dot"></span><span class="dot"></span></div></div>
+            <div class="planner-day"><span>T</span><div class="dot-row"><span class="dot c"></span></div></div>
+            <div class="planner-day"><span>F</span><div class="dot-row"><span class="dot s"></span></div></div>
+            <div class="planner-day"><span>S</span><div class="dot-row"><span class="dot m"></span></div></div>
+            <div class="planner-day"><span>S</span><div class="dot-row"></div></div>
+          </div>
+          <div class="planner-note">Post drafted, inbox cleared, sheet updated.<span>Typical Wednesday, handled.</span></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ABOUT -->
+  <section id="about">
+    <div class="wrap about-grid">
+      <div>
+        <div class="about-photo"><img src="assets/aly-photo.png" alt="Michaella Alyssa Cara"></div>
+        <div class="quick-facts">
+          <span class="eyebrow" style="color:var(--mustard);">Quick facts</span>
+          <div class="qf-row"><span>Years of experience</span><strong>Student Experience</strong></div>
+          <div class="qf-row"><span>English proficiency</span><strong>Professional Working Proficiency</strong></div>
+          <div class="qf-row"><span>Languages</span><strong>English, Filipino</strong></div>
+          <div class="qf-row"><span>Primary work style</span><strong>Hybrid</strong></div>
+        </div>
+      </div>
+      <div class="about-copy">
+        <span class="eyebrow">About me</span>
+        <h2 style="font-size:1.9rem; font-weight:600; margin:12px 0 22px;">Hi, I'm Aly.</h2>
+
+        <p class="about-label">The hook</p>
+        <p>I am a General Virtual Assistant who helps business owners stay organized through dependable administrative support and content creation.</p>
+
+        <p class="about-label">The story</p>
+        <p>While studying, I supported our family's online food business by creating Facebook content, organizing business information, and helping prepare customer orders. That experience taught me the value of consistency, organization, and delivering quality work, even in a fast-paced environment.</p>
+
+        <p class="highlight">Alongside administrative support, I also help businesses maintain their social media presence through content planning, Canva designs, and social media content creation.</p>
+
+        <p class="about-label">The promise</p>
+        <p>When you work with me, you can expect clear communication, careful attention to detail, and someone who is committed to learning quickly and completing every task responsibly.</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- SERVICES -->
+  <section id="services">
+    <div class="wrap">
+      <div class="section-head">
+        <span class="eyebrow">Services</span>
+        <h2>How I can help</h2>
+        <p>From day-to-day admin to the content that keeps your business visible online — here's where I can take things off your plate.</p>
+      </div>
+
+      <div class="services-grid">
+        <div class="service-card featured">
+          <span class="service-tab">01 — Most requested</span>
+          <h3>Social Media Management</h3>
+          <p>I help businesses maintain a consistent social media presence through content planning, post creation, organization, and basic content management.</p>
+          <ul class="service-skills">
+            <li>Content planning</li>
+            <li>Facebook content</li>
+            <li>Post creation</li>
+            <li>Canva designs</li>
+            <li>Caption drafting</li>
+            <li>Content organization</li>
+            <li>Basic scheduling</li>
+            <li>Content research</li>
+          </ul>
+        </div>
+
+        <div class="service-card">
+          <span class="service-tab">02</span>
+          <h3>Social Media Content Creation</h3>
+          <p>I create clear and engaging social media content using Canva to help businesses stay visible and communicate with their audience.</p>
+        </div>
+
+        <div class="service-card">
+          <span class="service-tab">03</span>
+          <h3>Administrative Support</h3>
+          <p>I handle routine administrative tasks with attention to detail, organization, and on-time completion.</p>
+        </div>
+
+        <div class="service-card">
+          <span class="service-tab">04</span>
+          <h3>Business Documents &amp; Organization</h3>
+          <p>I organize files, documents, and information using Google Docs, Google Drive, and other productivity tools.</p>
+        </div>
+
+        <div class="service-card">
+          <span class="service-tab">05</span>
+          <h3>Data Management</h3>
+          <p>I maintain clean and organized information in Google Sheets for easy tracking and reporting.</p>
+        </div>
+
+        <div class="service-card">
+          <span class="service-tab">06</span>
+          <h3>AI-Assisted Productivity</h3>
+          <p>I use ChatGPT to draft content, organize ideas, research, and improve productivity while reviewing outputs for accuracy.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- PROCESS -->
+  <section id="process">
+    <div class="wrap">
+      <div class="section-head">
+        <span class="eyebrow">Process</span>
+        <h2>How we'll work</h2>
+        <p>The Organized Support Method — a simple, repeatable way I onboard and support every business I work with.</p>
+      </div>
+
+      <div class="process-grid">
+        <div class="process-card">
+          <span class="process-num">01</span>
+          <h4>Discovery</h4>
+          <p>We begin by understanding your goals, priorities, and preferred way of working. I'll ask the right questions so I can support your business efficiently from day one.</p>
+        </div>
+        <div class="process-card">
+          <span class="process-num">02</span>
+          <h4>Setup</h4>
+          <p>I'll organize the tools, files, and communication channels we'll use. Together, we'll establish a clear workflow and expectations for every task.</p>
+        </div>
+        <div class="process-card">
+          <span class="process-num">03</span>
+          <h4>Execution</h4>
+          <p>I complete assigned tasks accurately and on schedule while keeping communication clear. I stay organized, adapt quickly to feedback, and maintain consistency.</p>
+        </div>
+        <div class="process-card">
+          <span class="process-num">04</span>
+          <h4>Reporting</h4>
+          <p>You'll receive regular updates through Gmail, Google Docs, or your preferred platform — completed tasks, ongoing work, and anything that needs your attention.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- CASE STUDY -->
+  <section id="case-study">
+    <div class="wrap">
+      <div class="case-study">
+        <div class="case-copy">
+          <span class="eyebrow" style="color:var(--mustard);">Case study — 01</span>
+          <h2 style="color:var(--paper); font-size:1.7rem; font-weight:600; margin:14px 0 22px;">How I supported our family's online food business through content creation and daily operations.</h2>
+          <div class="case-meta">
+            <div><span>Client</span>Family-Owned Online Food Business</div>
+            <div><span>Duration</span>Several months</div>
+          </div>
+          <p class="case-block-label">Problem</p>
+          <p>Our online food business needed regular Facebook posts to promote products and attract customers. Daily operations also required organized order preparation to make sure customers received the correct items.</p>
+          <p class="case-block-label">Solution</p>
+          <ul class="case-list">
+            <li>Designed promotional Facebook posts using Canva</li>
+            <li>Helped organize content before publishing</li>
+            <li>Prepared and checked customer orders before packaging</li>
+            <li>Worked closely with family members to support daily operations and maintain consistency</li>
+          </ul>
+          <p class="case-block-label">Result</p>
+          <p>The business maintained an active online presence while operating, and customer orders were prepared accurately through an organized packaging process. This experience strengthened my communication, organization, and attention to detail — skills I now bring to Virtual Assistant work.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- SOCIAL MEDIA & CONTENT -->
+  <section id="social">
+    <div class="wrap">
+      <div class="social-section">
+        <div class="section-head">
+          <span class="eyebrow">A closer look</span>
+          <h2>Social Media &amp; Content</h2>
+          <p>The specific pieces I can support, from the first idea to the finished post.</p>
+        </div>
+
+        <div class="skills-grid">
+          <div class="skill-block">
+            <span class="num">01</span>
+            <h4>Content Planning</h4>
+            <p>Helping organize ideas and content into a consistent posting workflow.</p>
+          </div>
+          <div class="skill-block">
+            <span class="num">02</span>
+            <h4>Content Creation</h4>
+            <p>Creating simple, engaging social media graphics and content using Canva.</p>
+          </div>
+          <div class="skill-block">
+            <span class="num">03</span>
+            <h4>Caption Support</h4>
+            <p>Drafting clear captions and adapting content for social media.</p>
+          </div>
+          <div class="skill-block">
+            <span class="num">04</span>
+            <h4>Content Research</h4>
+            <p>Researching topics, trends, competitors, and content ideas.</p>
+          </div>
+          <div class="skill-block">
+            <span class="num">05</span>
+            <h4>Content Organization</h4>
+            <p>Keeping content ideas, assets, captions, and schedules organized.</p>
+          </div>
+          <div class="skill-block">
+            <span class="num">06</span>
+            <h4>Video Editing</h4>
+            <p>Using CapCut for simple short-form video and content editing.</p>
+          </div>
+        </div>
+
+        <p class="social-note">"I'm continuously building my social media skills through practice projects, mockups, and hands-on learning."</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- PORTFOLIO -->
+  <section id="portfolio">
+    <div class="wrap">
+      <div class="section-head">
+        <span class="eyebrow">Portfolio</span>
+        <h2>Work &amp; practice projects</h2>
+        <p>A mix of real client work and practice projects, organized so you can find exactly the kind of support you're looking for.</p>
+      </div>
+
+      <div class="filter-row" id="filterRow">
+        <button class="filter-btn active" data-filter="all">All</button>
+        <button class="filter-btn" data-filter="social">Social Media</button>
+        <button class="filter-btn" data-filter="admin">Admin</button>
+        <button class="filter-btn" data-filter="content">Content</button>
+        <button class="filter-btn" data-filter="practice">Practice Projects</button>
+      </div>
+
+      <div class="portfolio-grid" id="portfolioGrid">
+        <div class="port-card" data-cat="social content">
+          <div class="port-visual">Facebook Promotional<br>Post Designs</div>
+          <div class="port-body">
+            <div class="port-tags"><span class="port-cat">Social Media &amp; Content</span><span class="port-badge real">Real Work</span></div>
+            <h4>Facebook Promotional Post Designs</h4>
+            <p>A collection of Facebook promotional posts I designed in Canva for our family's online food business, built to present products clearly and encourage customer engagement.</p>
+            <div class="port-tool">Built in Canva</div>
+          </div>
+        </div>
+        <div class="port-card" data-cat="admin practice">
+          <div class="port-visual">Weekly VA<br>Task Tracker</div>
+          <div class="port-body">
+            <div class="port-tags"><span class="port-cat">Admin &amp; VA</span><span class="port-badge practice">Practice Build</span></div>
+            <h4>Weekly VA Task Tracker</h4>
+            <p>A sample task tracker demonstrating how I organize priorities, deadlines, and task progress for day-to-day administrative work.</p>
+            <div class="port-tool">Built in Google Sheets</div>
+          </div>
+        </div>
+        <div class="port-card" data-cat="admin practice">
+          <div class="port-visual">Email Management<br>SOP</div>
+          <div class="port-body">
+            <div class="port-tags"><span class="port-cat">Admin &amp; VA</span><span class="port-badge practice">Practice Build</span></div>
+            <h4>Email Management SOP</h4>
+            <p>A one-page Standard Operating Procedure outlining an organized workflow for managing client emails efficiently.</p>
+            <div class="port-tool">Built in Google Docs</div>
+          </div>
+        </div>
+        <div class="port-card soon" data-cat="social">
+          <div class="port-visual">＋</div>
+          <div class="port-body"><div class="port-tags"><span class="port-cat">Social Media &amp; Content</span></div><h4>More coming soon</h4><p>New mockups and client work are added here as they're completed.</p></div>
+        </div>
+        <div class="port-card soon" data-cat="admin">
+          <div class="port-visual">＋</div>
+          <div class="port-body"><div class="port-tags"><span class="port-cat">Admin &amp; VA</span></div><h4>More coming soon</h4><p>New admin and organization samples are added here as they're completed.</p></div>
+        </div>
+        <div class="port-card soon" data-cat="content practice">
+          <div class="port-visual">＋</div>
+          <div class="port-body"><div class="port-tags"><span class="port-cat">Practice Project</span></div><h4>More coming soon</h4><p>New practice projects are added here as they're completed.</p></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- TOOLS -->
+  <section id="tools">
+    <div class="wrap">
+      <div class="section-head">
+        <span class="eyebrow">Toolkit</span>
+        <h2>Tools I work with</h2>
+        <p>The everyday tools behind organized admin work and consistent social content.</p>
+      </div>
+
+      <div class="tools-grid">
+        <div class="tool-cell"><div class="tool-mark">Cv</div><div><h5>Canva</h5><p>Social media graphics &amp; content creation</p></div></div>
+        <div class="tool-cell"><div class="tool-mark">Cc</div><div><h5>CapCut</h5><p>Video editing &amp; short-form content</p></div></div>
+        <div class="tool-cell"><div class="tool-mark">Dc</div><div><h5>Google Docs</h5><p>Documentation</p></div></div>
+        <div class="tool-cell"><div class="tool-mark">Sh</div><div><h5>Google Sheets</h5><p>Tracking &amp; data organization</p></div></div>
+        <div class="tool-cell"><div class="tool-mark">Dr</div><div><h5>Google Drive</h5><p>File organization</p></div></div>
+        <div class="tool-cell"><div class="tool-mark">Gm</div><div><h5>Gmail</h5><p>Email communication</p></div></div>
+        <div class="tool-cell"><div class="tool-mark">Nt</div><div><h5>Notion</h5><p>Organization &amp; productivity</p></div></div>
+        <div class="tool-cell"><div class="tool-mark">Ai</div><div><h5>ChatGPT</h5><p>AI-assisted research, content &amp; productivity</p></div></div>
+        <div class="tool-cell"><div class="tool-mark">Zm</div><div><h5>Zoom</h5><p>Communication &amp; meetings</p></div></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- WHY WORK WITH ME -->
+  <section id="why">
+    <div class="wrap">
+      <div class="section-head">
+        <span class="eyebrow">Why work with me</span>
+        <h2>What you can expect</h2>
+      </div>
+      <div class="why-grid">
+        <div class="why-card">
+          <h4>Organized &amp; Detail-Oriented</h4>
+          <p>Nothing slips through the cracks — tasks are tracked, files are labeled, and deadlines are kept.</p>
+        </div>
+        <div class="why-card">
+          <h4>Creative &amp; Resourceful</h4>
+          <p>I enjoy creating organized, visually clear content and continuously improving my social media and content creation skills.</p>
+        </div>
+        <div class="why-card">
+          <h4>Quick Learner</h4>
+          <p>I adapt quickly to new tools and workflows — I regularly use Gmail, Google Docs, Google Sheets, Canva, Notion, ChatGPT, and Zoom.</p>
+        </div>
+        <div class="why-card">
+          <h4>Reliable Communicator</h4>
+          <p>You'll always know where things stand — clear updates, no chasing for status.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- PERSONAL BRAND -->
+  <section id="contact" class="brand-section">
+    <div class="wrap">
+      <div class="brand-word">VA <em>With</em> Aly</div>
+      <div class="brand-tagline">Organized support. Creative content. Reliable results.</div>
+      <div class="brand-pills">
+        <div class="brand-pill"><span class="dot" style="background:var(--coral)"></span>VA Support</div>
+        <span class="brand-plus">+</span>
+        <div class="brand-pill"><span class="dot" style="background:var(--sage)"></span>Social Media Support</div>
+      </div>
+      <p style="max-width:460px; margin:0 auto 32px; color:var(--ink-soft);">Thank you for taking the time to view my portfolio. I'd love the opportunity to support your business and contribute to your team's success.</p>
+      <a href="mailto:assistwithaly.va@gmail.com" class="btn-primary">Let's connect →</a>
+
+      <div class="contact-methods">
+        <a href="mailto:assistwithaly.va@gmail.com"><span class="fact-label">Email</span>assistwithaly.va@gmail.com</a>
+        <a href="https://linkedin.com/in/michaellaalyssacara-va" target="_blank" rel="noopener"><span class="fact-label">LinkedIn</span>linkedin.com/in/michaellaalyssacara-va</a>
+        <a href="https://www.instagram.com/assistwithaly/" target="_blank" rel="noopener"><span class="fact-label">Instagram</span>@assistwithaly</a>
+      </div>
+      <p class="contact-hours">Monday to Friday, 9:00 AM – 6:00 PM (PHT, UTC+8) · Replies within one business day</p>
+    </div>
+  </section>
+
+</main>
+
+<footer>
+  <div class="wrap footer-inner">
+    <a href="#top" class="brand"><span class="brand-mark">A</span>VA With Aly</a>
+    <nav class="footer-links">
+      <a href="#about">About</a>
+      <a href="#services">Services</a>
+      <a href="#process">Process</a>
+      <a href="#portfolio">Portfolio</a>
+      <a href="#tools">Tools</a>
+      <a href="#contact">Contact</a>
+    </nav>
+  </div>
+  <div class="footer-bottom">
+    <span>General Virtual Assistant &amp; Social Media Manager · Santa Rosa, Laguna, PH</span>
+    <span>assistwithaly.va@gmail.com</span>
+  </div>
+</footer>
+
+<script>
+  // mobile nav toggle
+  const navToggle = document.getElementById('navToggle');
+  const navLinks = document.getElementById('navLinks');
+  navToggle.addEventListener('click', () => navLinks.classList.toggle('open'));
+  navLinks.querySelectorAll('a').forEach(a => a.addEventListener('click', () => navLinks.classList.remove('open')));
+
+  // portfolio filter
+  const filterBtns = document.querySelectorAll('.filter-btn');
+  const cards = document.querySelectorAll('.port-card');
+  filterBtns.forEach(btn => {
+    btn.addEventListener('click', () => {
+      filterBtns.forEach(b => b.classList.remove('active'));
+      btn.classList.add('active');
+      const f = btn.dataset.filter;
+      cards.forEach(card => {
+        const cats = card.dataset.cat.split(' ');
+        card.classList.toggle('hidden', f !== 'all' && !cats.includes(f));
+      });
+    });
+  });
+</script>
+
+</body>
+</html>
